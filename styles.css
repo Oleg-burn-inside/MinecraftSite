@@ -3,6 +3,12 @@
   src: url('minecraftia.ttf') format('truetype');
 }
 
+:root {
+  /* одна клетка шахты: 15vh на десктопе,
+     но не шире 1/7 экрана — чтобы на телефоне 7 колонок влезли */
+  --cell: min(15vh, calc(100vw / 7));
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -10,26 +16,26 @@
   box-sizing: border-box;
   color: white;
   font-family: 'Minecraftia', monospace;
-  font-size: 12px;
+  font-size: calc(var(--cell) * 0.074); /* ~12px при cell=15vh на 1080p */
   text-shadow: 
-    0.6px 0.6px 0 #000000, 
-    -0.6px -0.6px 0 #000000, 
-    0.6px -0.6px 0 #000000, 
-    -0.6px 0.6px 0 #000000;
+    0.05em 0.05em 0 #000000, 
+    -0.05em -0.05em 0 #000000, 
+    0.05em -0.05em 0 #000000, 
+    -0.05em 0.05em 0 #000000;
 }
 
 h1{
-  font-size: 20px;
+  font-size: calc(var(--cell) * 0.1235); /* ~20px */
   text-shadow: 
-    1.2px 1.2px 0 #000000, 
-    -1.2px -1.2px 0 #000000, 
-    1.2px -1.2px 0 #000000, 
-    -1.2px 1.2px 0 #000000;
+    0.06em 0.06em 0 #000000, 
+    -0.06em -0.06em 0 #000000, 
+    0.06em -0.06em 0 #000000, 
+    -0.06em 0.06em 0 #000000;
 }
 
 body {
   display: grid;
-  grid-template-rows: repeat(14, 15vh);
+  grid-template-rows: repeat(14, var(--cell));
   grid-template-columns: 100%;
   gap: 0; 
 }
@@ -45,7 +51,7 @@ body {
   background-position: center center;
   background-size: contain;
   width: 100%;
-  height: 15vh;
+  height: var(--cell);
 }
 
 .dirt {
@@ -54,17 +60,17 @@ body {
   background-position: center center;
   background-size: contain;
   width: 100%;
-  height: 15vh;
+  height: var(--cell);
 }
 
 .stone {
   grid-row: 3 / 14;
   display: grid;
-  grid-template-columns: repeat(7, 15vh);
-  grid-auto-rows: 15vh;
+  grid-template-columns: repeat(7, var(--cell));
+  grid-auto-rows: var(--cell);
   background-image: url("./stone.png");
   background-position: center center;
-  background-size: 15vh;
+  background-size: var(--cell);
   width: 100%;
   justify-content: center;
   gap: 0;
@@ -74,10 +80,9 @@ body {
   grid-row: 14;
   background-image: url("./bedrock.png");
   background-position: center center;
-  background-size: 15vh;
+  background-size: var(--cell);
   width: 100%;
 }
-
 
 
 #coal.container {
@@ -91,23 +96,11 @@ body {
   background-image: url("./coal/coal_ore.png");
 }
 
-#coal.bit_1 {
-  background-image: url("./coal/coal_bit_1.png");
-}
-#coal.bit_2 {
-  background-image: url("./coal/coal_bit_2.png");
-}
-#coal.bit_3 {
-  background-image: url("./coal/coal_bit_3.png");
-}
-#coal.bit_4 {
-  background-image: url("./coal/coal_bit_4.png");
-}
-#coal.bit_5 {
-  background-image: url("./coal/coal_bit_5.png");
-}
-
-
+#coal.bit_1 { background-image: url("./coal/coal_bit_1.png"); }
+#coal.bit_2 { background-image: url("./coal/coal_bit_2.png"); }
+#coal.bit_3 { background-image: url("./coal/coal_bit_3.png"); }
+#coal.bit_4 { background-image: url("./coal/coal_bit_4.png"); }
+#coal.bit_5 { background-image: url("./coal/coal_bit_5.png"); }
 
 
 #iron.container {
@@ -117,27 +110,12 @@ body {
   grid-column: 7 / 8;
 }
 
-#iron.ore {
-  background-image: url("./iron/iron_ore.png");
-}
-
-#iron.bit_1 {
-  background-image: url("./iron/iron_bit_1.png");
-}
-#iron.bit_2 {
-  background-image: url("./iron/iron_bit_2.png");
-}
-#iron.bit_3 {
-  background-image: url("./iron/iron_bit_3.png");
-}
-#iron.bit_4 {
-  background-image: url("./iron/iron_bit_4.png");
-}
-#iron.bit_5 {
-  background-image: url("./iron/iron_bit_5.png");
-}
-
-
+#iron.ore { background-image: url("./iron/iron_ore.png"); }
+#iron.bit_1 { background-image: url("./iron/iron_bit_1.png"); }
+#iron.bit_2 { background-image: url("./iron/iron_bit_2.png"); }
+#iron.bit_3 { background-image: url("./iron/iron_bit_3.png"); }
+#iron.bit_4 { background-image: url("./iron/iron_bit_4.png"); }
+#iron.bit_5 { background-image: url("./iron/iron_bit_5.png"); }
 
 
 #gold.container {
@@ -147,27 +125,12 @@ body {
   grid-column: 1 / 2;
 }
 
-#gold.ore {
-  background-image: url("./gold/gold_ore.png");
-}
-
-#gold.bit_1 {
-  background-image: url("./gold/gold_bit_1.png");
-}
-#gold.bit_2 {
-  background-image: url("./gold/gold_bit_2.png");
-}
-#gold.bit_3 {
-  background-image: url("./gold/gold_bit_3.png");
-}
-#gold.bit_4 {
-  background-image: url("./gold/gold_bit_4.png");
-}
-#gold.bit_5 {
-  background-image: url("./gold/gold_bit_5.png");
-}
-
-
+#gold.ore { background-image: url("./gold/gold_ore.png"); }
+#gold.bit_1 { background-image: url("./gold/gold_bit_1.png"); }
+#gold.bit_2 { background-image: url("./gold/gold_bit_2.png"); }
+#gold.bit_3 { background-image: url("./gold/gold_bit_3.png"); }
+#gold.bit_4 { background-image: url("./gold/gold_bit_4.png"); }
+#gold.bit_5 { background-image: url("./gold/gold_bit_5.png"); }
 
 
 #lapis.container {
@@ -177,27 +140,12 @@ body {
   grid-column: 6 / 7;
 }
 
-#lapis.ore {
-  background-image: url("./lapis/lapis_ore.png");
-}
-
-#lapis.bit_1 {
-  background-image: url("./lapis/lapis_bit_1.png");
-}
-#lapis.bit_2 {
-  background-image: url("./lapis/lapis_bit_2.png");
-}
-#lapis.bit_3 {
-  background-image: url("./lapis/lapis_bit_3.png");
-}
-#lapis.bit_4 {
-  background-image: url("./lapis/lapis_bit_4.png");
-}
-#lapis.bit_5 {
-  background-image: url("./lapis/lapis_bit_5.png");
-}
-
-
+#lapis.ore { background-image: url("./lapis/lapis_ore.png"); }
+#lapis.bit_1 { background-image: url("./lapis/lapis_bit_1.png"); }
+#lapis.bit_2 { background-image: url("./lapis/lapis_bit_2.png"); }
+#lapis.bit_3 { background-image: url("./lapis/lapis_bit_3.png"); }
+#lapis.bit_4 { background-image: url("./lapis/lapis_bit_4.png"); }
+#lapis.bit_5 { background-image: url("./lapis/lapis_bit_5.png"); }
 
 
 #redstone.container {
@@ -207,26 +155,12 @@ body {
   grid-column: 3 / 4;
 }
 
-#redstone.ore {
-  background-image: url("./redstone/redstone_ore.png");
-}
-
-#redstone.bit_1 {
-  background-image: url("./redstone/redstone_bit_1.png");
-}
-#redstone.bit_2 {
-  background-image: url("./redstone/redstone_bit_2.png");
-}
-#redstone.bit_3 {
-  background-image: url("./redstone/redstone_bit_3.png");
-}
-#redstone.bit_4 {
-  background-image: url("./redstone/redstone_bit_4.png");
-}
-#redstone.bit_5 {
-  background-image: url("./redstone/redstone_bit_5.png");
-}
-
+#redstone.ore { background-image: url("./redstone/redstone_ore.png"); }
+#redstone.bit_1 { background-image: url("./redstone/redstone_bit_1.png"); }
+#redstone.bit_2 { background-image: url("./redstone/redstone_bit_2.png"); }
+#redstone.bit_3 { background-image: url("./redstone/redstone_bit_3.png"); }
+#redstone.bit_4 { background-image: url("./redstone/redstone_bit_4.png"); }
+#redstone.bit_5 { background-image: url("./redstone/redstone_bit_5.png"); }
 
 
 #emerald.container {
@@ -236,26 +170,12 @@ body {
   grid-column: 1 / 2;
 }
 
-#emerald.ore {
-  background-image: url("./emerald/emerald_ore.png");
-}
-
-#emerald.bit_1 {
-  background-image: url("./emerald/emerald_bit_1.png");
-}
-#emerald.bit_2 {
-  background-image: url("./emerald/emerald_bit_2.png");
-}
-#emerald.bit_3 {
-  background-image: url("./emerald/emerald_bit_3.png");
-}
-#emerald.bit_4 {
-  background-image: url("./emerald/emerald_bit_4.png");
-}
-#emerald.bit_5 {
-  background-image: url("./emerald/emerald_bit_5.png");
-}
-
+#emerald.ore { background-image: url("./emerald/emerald_ore.png"); }
+#emerald.bit_1 { background-image: url("./emerald/emerald_bit_1.png"); }
+#emerald.bit_2 { background-image: url("./emerald/emerald_bit_2.png"); }
+#emerald.bit_3 { background-image: url("./emerald/emerald_bit_3.png"); }
+#emerald.bit_4 { background-image: url("./emerald/emerald_bit_4.png"); }
+#emerald.bit_5 { background-image: url("./emerald/emerald_bit_5.png"); }
 
 
 #diamond.container {
@@ -265,30 +185,17 @@ body {
   grid-column: 6 / 7;
 }
 
-#diamond.ore {
-  background-image: url("./diamond/diamond_ore.png");
-}
-
-#diamond.bit_1 {
-  background-image: url("./diamond/diamond_bit_1.png");
-}
-#diamond.bit_2 {
-  background-image: url("./diamond/diamond_bit_2.png");
-}
-#diamond.bit_3 {
-  background-image: url("./diamond/diamond_bit_3.png");
-}
-#diamond.bit_4 {
-  background-image: url("./diamond/diamond_bit_4.png");
-}
-#diamond.bit_5 {
-  background-image: url("./diamond/diamond_bit_5.png");
-}
+#diamond.ore { background-image: url("./diamond/diamond_ore.png"); }
+#diamond.bit_1 { background-image: url("./diamond/diamond_bit_1.png"); }
+#diamond.bit_2 { background-image: url("./diamond/diamond_bit_2.png"); }
+#diamond.bit_3 { background-image: url("./diamond/diamond_bit_3.png"); }
+#diamond.bit_4 { background-image: url("./diamond/diamond_bit_4.png"); }
+#diamond.bit_5 { background-image: url("./diamond/diamond_bit_5.png"); }
 
 
 .container {
-  width: 15vh;
-  height: 15vh;
+  width: var(--cell);
+  height: var(--cell);
   position: relative;
 }
 
@@ -320,26 +227,11 @@ body {
   z-index: 3
 }
 
-.bit_1 {
-  grid-column: 1 / 3;
-  grid-row: 1 / 2;
-}
-.bit_2 {
-  grid-column: 2 / 5;
-  grid-row: 1 / 4;
-}
-.bit_3 {
-  grid-column: 4 / 6;
-  grid-row: 1 / 3;
-}
-.bit_4 {
-  grid-column: 1 / 3;
-  grid-row: 2 / 5;
-}
-.bit_5 {
-  grid-column: 3 / 6;
-  grid-row: 2 / 5;
-}
+.bit_1 { grid-column: 1 / 3; grid-row: 1 / 2; }
+.bit_2 { grid-column: 2 / 5; grid-row: 1 / 4; }
+.bit_3 { grid-column: 4 / 6; grid-row: 1 / 3; }
+.bit_4 { grid-column: 1 / 3; grid-row: 2 / 5; }
+.bit_5 { grid-column: 3 / 6; grid-row: 2 / 5; }
 
 
 .ore {
@@ -355,6 +247,7 @@ body {
   pointer-events: none;
 }
 
+/* АНИМАЦИИ — БЕЗ ИЗМЕНЕНИЙ */
 .container:hover .bit_1 {
   transform: translateY(-100px) translateX(-130px) rotate(10deg);
   opacity: 0;
@@ -411,19 +304,24 @@ body {
 }
 
 
+#coal.info h1 {
+  margin: 0 0 0.45em 0;
+  font-size: calc(var(--cell) * 0.16);   /* ~25px при cell=15vh, было ~13px */
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
 
 #coal.info p {
-  font-size: 15px;
-  text-shadow: 
-    0.7px 0.7px 0 #000000, 
-    -0.7px -0.7px 0 #000000, 
-    0.7px -0.7px 0 #000000, 
-    -0.7px 0.7px 0 #000000;
+  margin: 0;
+  font-size: calc(var(--cell) * 0.102);  /* ~16px, было ~12px */
+  line-height: 1.35;
+  letter-spacing: 0.02em;
 }
+
 #coal.info {
   position: absolute;
-  width: 30vh;
-  height: 30vh;
+  width: calc(var(--cell) * 2);
+  height: calc(var(--cell) * 2);
   left: -50%;
   top: -50%;
   background-image: url("./content_slot.png");
@@ -432,12 +330,30 @@ body {
   transform: scale(0);
   transform-origin: center;
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--cell) * 0.21);     /* ~34px — чтобы текст не лез на белую рамку */
+  box-sizing: border-box;
+  text-align: center;
 }
+
+/* Чёткая пиксельная обводка + тень для читаемости на сером */
+#coal.info h1,
+#coal.info p {
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #000;
+}
+
 .container:hover #coal.info {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 .container:not(:hover) #coal.info {
   opacity: 0;
   transform: scale(0);
@@ -445,35 +361,47 @@ body {
 }
 
 
-
 #iron.info {
   position: relative;
   background-image: url("./video_container.png");
   background-size: 100% 100%;
-  width: 20vh;
-  height: 11.25vh;
+  width: calc(var(--cell) * 1.3333);
+  height: calc(var(--cell) * 0.75);
   top: -85%;
   left: -17%;
   overflow: hidden;
   transform: scale(0);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--cell) * 0.09);
+  box-sizing: border-box;
+  text-align: center;
 }
-#iron.info a{
-  position: absolute;
-  font-size: auto;
-  left: 20%;
-  top: 35%;
-  width: auto;
-  height: auto;
+
+#iron.info a {
+  position: static;
+  font-size: calc(var(--cell) * 0.105); /* ~17px при cell=15vh */
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #000;
+  transition: color 0.2s;
 }
-#iron.info a:hover {
-  color: gray;
-} 
+
+#iron.info a:hover { color: gray; }
+
 .container:hover #iron.info {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 .container:not(:hover) #iron.info {
   opacity: 0;
   transform: scale(0);
@@ -481,35 +409,47 @@ body {
 }
 
 
-
 #gold.info {
   position: relative;
   background-image: url("./video_container.png");
   background-size: 100% 100%;
-  width: 20vh;
-  height: 11.25vh;
+  width: calc(var(--cell) * 1.3333);
+  height: calc(var(--cell) * 0.75);
   top: -85%;
   left: -17%;
   overflow: hidden;
   transform: scale(0);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--cell) * 0.09);
+  box-sizing: border-box;
+  text-align: center;
 }
-#gold.info a{
-  position: absolute;
-  font-size: auto;
-  left: 20%;
-  top: 35%;
-  width: auto;
-  height: auto;
+
+#gold.info a {
+  position: static;
+  font-size: calc(var(--cell) * 0.105);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #000;
+  transition: color 0.2s;
 }
-#gold.info a:hover {
-  color: gray;
-} 
+
+#gold.info a:hover { color: gray; }
+
 .container:hover #gold.info {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 .container:not(:hover) #gold.info {
   opacity: 0;
   transform: scale(0);
@@ -517,19 +457,10 @@ body {
 }
 
 
-
-#lapis.info p {
-  font-size: 15px;
-  text-shadow: 
-    0.7px 0.7px 0 #000000, 
-    -0.7px -0.7px 0 #000000, 
-    0.7px -0.7px 0 #000000, 
-    -0.7px 0.7px 0 #000000;
-}
 #lapis.info {
   position: absolute;
-  width: 30vh;
-  height: 30vh;
+  width: calc(var(--cell) * 2);   /* 30vh */
+  height: calc(var(--cell) * 2);  /* 30vh */
   left: -50%;
   top: -50%;
   background-image: url("./content_slot.png");
@@ -538,12 +469,44 @@ body {
   transform: scale(0);
   transform-origin: center;
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* по вертикали по центру */
+  align-items: flex-start;   /* по горизонтали — к левому краю */
+  padding: calc(var(--cell) * 0.22); /* отступ от рамки */
+  box-sizing: border-box;
+  text-align: left;
 }
+
+#lapis.info h1 {
+  margin: 0 0 0.45em 0;
+  font-size: calc(var(--cell) * 0.145);  /* ~23px при cell=15vh */
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+#lapis.info p {
+  margin: 0;
+  font-size: calc(var(--cell) * 0.105);  /* ~17px */
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-shadow: 0.07em 0.07em 0 #000;
+}
+
+#lapis.info h1,
+#lapis.info p {
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+}
+
 .container:hover #lapis.info {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 .container:not(:hover) #lapis.info {
   opacity: 0;
   transform: scale(0);
@@ -551,22 +514,10 @@ body {
 }
 
 
-
-#redstone.info p {
-  font-size: 15px;
-  text-shadow: 
-    0.7px 0.7px 0 #000000, 
-    -0.7px -0.7px 0 #000000, 
-    0.7px -0.7px 0 #000000, 
-    -0.7px 0.7px 0 #000000;
-}
-#redstone.info h1 {
-  font-size: 17px;
-}
 #redstone.info {
   position: absolute;
-  width: 40vh;
-  height: 40vh;
+  width: calc(var(--cell) * 2.6667);  /* 40vh */
+  height: calc(var(--cell) * 2.6667); /* 40vh */
   left: -80%;
   top: -80%;
   background-image: url("./content_slot.png");
@@ -575,13 +526,44 @@ body {
   transform: scale(0);
   transform-origin: center;
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-  padding: 20%;
+
+  padding: calc(var(--cell) * 0.30); /* ~48px — под толстую рамку */
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
 }
+
+#redstone.info h1 {
+  margin: 0 0 0.45em 0;
+  font-size: calc(var(--cell) * 0.145);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+#redstone.info p {
+  margin: 0;
+  font-size: calc(var(--cell) * 0.105);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-shadow: 0.07em 0.07em 0 #000;
+}
+
+#redstone.info h1,
+#redstone.info p {
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+}
+
 .container:hover #redstone.info {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 .container:not(:hover) #redstone.info {
   opacity: 0;
   transform: scale(0);
@@ -589,35 +571,47 @@ body {
 }
 
 
-
 #emerald.info {
   position: relative;
   background-image: url("./video_container.png");
   background-size: 100% 100%;
-  width: 20vh;
-  height: 11.25vh;
+  width: calc(var(--cell) * 1.3333);
+  height: calc(var(--cell) * 0.75);
   top: -85%;
   left: -17%;
   overflow: hidden;
   transform: scale(0);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: calc(var(--cell) * 0.09);
+  box-sizing: border-box;
+  text-align: center;
 }
-#emerald.info a{
-  position: absolute;
-  font-size: auto;
-  left: 20%;
-  top: 35%;
-  width: auto;
-  height: auto;
+
+#emerald.info a {
+  position: static;
+  font-size: calc(var(--cell) * 0.105);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #000;
+  transition: color 0.2s;
 }
-#emerald.info a:hover {
-  color: gray;
-} 
+
+#emerald.info a:hover { color: gray; }
+
 .container:hover #emerald.info {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 .container:not(:hover) #emerald.info {
   opacity: 0;
   transform: scale(0);
@@ -625,33 +619,58 @@ body {
 }
 
 
-
 #copyButton {
-  position: absolute;
-  padding: 17%;
-  font-size: 50%px;
+  position: relative;
+  top: auto;
+  left: auto;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  width: auto;
+  height: calc(var(--cell) * 0.65);     /* чуть выше под крупный шрифт */
+  padding: calc(var(--cell) * 0.11) calc(var(--cell) * 0.30) 0;
+
+  font-size: calc(var(--cell) * 0.105); /* как у <p> в других рудах */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
   background-image: url("./ip_button_container.png");
   background-size: 100% 100%;
-  top: 20%;
-  left: -35%;
-  border: none; /* Добавлено для удаления границы */
+  background-repeat: no-repeat;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer;
+
+  -webkit-text-stroke: 0.085em #000;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #000;
+
   transform: scale(0);
   transition: transform 0.5s ease-in-out;
 }
-#copyButton:hover {
-  color: gray;
-}
+
+#copyButton:hover { color: gray; }
+
 #diamond.container:hover #copyButton {
   transform: scale(1);
   transition-delay: 0.5s;
 }
+
 #diamond.container:not(:hover) #copyButton {
   transform: scale(0);
   transition-delay: 0s;
 }
+
 #diamond.info {
-  padding: 12%;
+  padding: 0;
   border: none;
   width: 100%;
   height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
 }
